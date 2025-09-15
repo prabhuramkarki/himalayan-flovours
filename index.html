@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalayan Flavors | Authentic Nepali Cuisine</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/GLTFLoader.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Yatra+One&display=swap');
+        .nepali-font {
+            font-family: 'Yatra One', cursive;
+        }
+        .hero-bg {
+            background-image: url('http://static.photos/nature/1200x630/42');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+        .momo-model {
+            width: 100%;
+            height: 400px;
+        }
+        .scroll-down {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        .menu-item:hover .menu-img {
+            transform: scale(1.05);
+        }
+        .menu-img {
+            transition: transform 0.3s ease;
+        }
+        .prayer-flag {
+            position: absolute;
+            width: 100%;
+            height: 60px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><rect width="20" height="20" fill="%23FF0000"/><rect x="20" width="20" height="20" fill="%23FF7F00"/><rect x="40" width="20" height="20" fill="%23FFFF00"/><rect x="60" width="20" height="20" fill="%2300FF00"/><rect x="80" width="20" height="20" fill="%230000FF"/></svg>');
+            background-repeat: repeat-x;
+            background-size: 100px 20px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-gray-800">
+    <!-- Prayer Flags Banner -->
+    <div class="prayer-flag top-0"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white mr-2">
+                        <i data-feather="coffee"></i>
+                    </div>
+                    <a href="#" class="text-xl nepali-font text-red-600 font-bold">हिमालयन फ्लेवर्स</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-red-600 hover:text-amber-600">Home</a>
+                    <a href="#about" class="hover:text-amber-600">About</a>
+                    <a href="#menu" class="hover:text-amber-600">Menu</a>
+                    <a href="#gallery" class="hover:text-amber-600">Gallery</a>
+                    <a href="#contact" class="hover:text-amber-600">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-800 focus:outline-none">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-bg bg-red-700 text-white py-20 relative h-[40rem]">
+  <div class="container mx-auto px-6 flex flex-col items-center justify-center text-center h-full">
+    <div class="w-full max-w-4xl" data-aos="fade-up">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 nepali-font">नेपाली स्वाद, नेपाली पहिचान</h1>
+      <p class="text-xl mb-8">Authentic Nepali flavors served with Himalayan hospitality</p>
+      
+      <!-- Center buttons -->
+      <div class="flex justify-center space-x-4">
+        <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-full font-semibold transition duration-300">View Menu</a>
+        <a href="#contact" class="border-2 border-white hover:bg-white hover:text-red-700 text-white px-6 py-3 rounded-full font-semibold transition duration-300">Reservation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Down Icon -->
+  <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-down">
+    <a href="#about" class="text-white animate-bounce">
+      <i data-feather="chevron-down" class="w-8 h-8"></i>
+    </a>
+  </div>
+</section>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <img src="http://static.photos/food/640x360/10" alt="Nepali Chef" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold mb-6 nepali-font">हाम्रो बारेमा</h2>
+                    <p class="text-gray-700 mb-4">Founded in 2010, Himalayan Flavors brings the authentic taste of Nepal to your table. Our recipes have been passed down through generations, preserving the rich culinary heritage of the Himalayas.</p>
+                    <p class="text-gray-700 mb-6">We source our spices directly from Nepal and use traditional cooking methods to ensure every dish carries the true essence of Nepali cuisine.</p>
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mr-4">
+                            <i data-feather="award" class="text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Best Nepali Restaurant 2022</h3>
+                            <p class="text-gray-600">Nepali Food Association</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-amber-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 nepali-font">हाम्रो मेनु</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Momo Section -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up">
+                    <div class="relative">
+                        <img src="https://delishglobe.com/wp-content/uploads/2025/05/Nepalese-Momo.png" alt="Momo" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">Popular</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4 nepali-font">म:म:</h3>
+                        <div class="space-y-4">
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Steamed Momo</h4>
+                                    <p class="text-gray-600 text-sm">Traditional dumplings with minced meat/vegetables</p>
+                                </div>
+                                <span class="font-bold text-red-600">$8.99</span>
+                            </div>
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Fried Momo</h4>
+                                    <p class="text-gray-600 text-sm">Crispy fried version of our classic momo</p>
+                                </div>
+                                <span class="font-bold text-red-600">$9.99</span>
+                            </div>
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Jhol Momo</h4>
+                                    <p class="text-gray-600 text-sm">Momo served in a spicy broth</p>
+                                </div>
+                                <span class="font-bold text-red-600">$10.99</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Dishes -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative">
+                        <img src="http://static.photos/food/640x360/2" alt="Thakali Thali" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4 nepali-font">मुख्य खाना</h3>
+                        <div class="space-y-4">
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Thakali Thali</h4>
+                                    <p class="text-gray-600 text-sm">Traditional Nepali set meal with rice, lentils, vegetables, meat, and more</p>
+                                </div>
+                                <span class="font-bold text-red-600">$14.99</span>
+                            </div>
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Newari Khaja Set</h4>
+                                    <p class="text-gray-600 text-sm">Authentic Newari platter with various delicacies</p>
+                                </div>
+                                <span class="font-bold text-red-600">$16.99</span>
+                            </div>
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Dal Bhat Power</h4>
+                                    <p class="text-gray-600 text-sm">Lentil soup with rice, vegetables, pickles, and curry</p>
+                                </div>
+                                <span class="font-bold text-red-600">$12.99</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Drinks & Desserts -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative">
+                        <img src="https://junifoods.com/wp-content/uploads/2022/12/Nepali-Masala-Tea-Chiya-%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80-%E0%A4%9A%E0%A4%BF%E0%A4%AF%E0%A4%BE.jpg" alt="Chiya" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4 nepali-font">पेय र मिठाई</h3>
+                        <div class="space-y-4">
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Nepali Chiya</h4>
+                                    <p class="text-gray-600 text-sm">Spiced milk tea with ginger and cardamom</p>
+                                </div>
+                                <span class="font-bold text-red-600">$3.50</span>
+                            </div>
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Lassi</h4>
+                                    <p class="text-gray-600 text-sm">Sweet or salty yogurt drink</p>
+                                </div>
+                                <span class="font-bold text-red-600">$4.50</span>
+                            </div>
+                            <div class="menu-item flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Sel Roti</h4>
+                                    <p class="text-gray-600 text-sm">Traditional Nepali rice doughnut</p>
+                                </div>
+                                <span class="font-bold text-red-600">$5.99</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full font-semibold transition duration-300">
+                    Download Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 nepali-font">ग्यालेरी</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in">
+                    <img src="http://static.photos/food/640x360/4" alt="Food 1" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="http://static.photos/food/640x360/5" alt="Food 2" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="http://static.photos/food/640x360/6" alt="Food 3" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="http://static.photos/food/640x360/10" alt="Food 4" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in">
+                    <img src="http://static.photos/food/640x360/8" alt="Food 5" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="http://static.photos/food/640x360/9" alt="Food 6" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="http://static.photos/food/640x360/11" alt="Food 7" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="http://static.photos/food/640x360/12" alt="Food 8" class="w-full h-48 object-cover hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-amber-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 nepali-font">सम्पर्र्क</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-6">Make a Reservation</h3>
+                        <form>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="name">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="email">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="phone">Phone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="date">Date</label>
+                                <input type="date" id="date" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2" for="guests">Number of Guests</label>
+                                <select id="guests" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                                    <option>1 person</option>
+                                    <option>2 people</option>
+                                    <option>3 people</option>
+                                    <option>4 people</option>
+                                    <option>5+ people</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold transition duration-300">Book Table</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-4">Location</h3>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-start mb-4">
+                                <i data-feather="map-pin" class="text-red-600 mr-4 mt-1"></i>
+                                <p>123 Himalayan Street, Kathmandu Valley, Nepal</p>
+                            </div>
+                            <div class="h-64 bg-gray-200 rounded-lg overflow-hidden">
+                                <!-- Map placeholder -->
+                                <img src="https://www.google.com/maps/vt/data=SrfsHnnet468TianNSF9KUN8rhllnXtl_QBggs-VGrcWrGi9P-cUyK0lX3kSxDPBIi0ONm4HJql81lhdBe05pYabgV9Kuh5UGu17Lf4NyGyyDPZ4Y6e0GWtq54ga4yAAkJgAaGXSmeNDe2FWjQXG5NJN9SUPpu_ulLzw9Qc4KofWgj3mv1lf9KBkXF-DHGgLt-IZ2ZuaabYzIA50PePNR8Knl9QfdeTUIO6WoHOlDcZ2dFAVpJ4CQ_RP3g4Le2R-3F4ja2MFYJ95O9-XHuCpZJg0uXpLDke6Qc3jaQ" alt="Map" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Contact Info</h3>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center mb-4">
+                                <i data-feather="phone" class="text-red-600 mr-4"></i>
+                                <p>+977 1 1234567</p>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <i data-feather="mail" class="text-red-600 mr-4"></i>
+                                <p>info@himalayanflavors.com</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-feather="clock" class="text-red-600 mr-4"></i>
+                                <div>
+                                    <p class="font-semibold">Opening Hours:</p>
+                                    <p>Monday - Sunday: 10:00 AM - 10:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-red-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center mr-3">
+                            <i data-feather="coffee" class="text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold nepali-font">हिमालयन फ्लेवर्र्स</h3>
+                    </div>
+                    <p class="mb-4">Bringing authentic Nepali flavors to the world since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-red-700 flex items-center justify-center hover:bg-red-600 transition duration-300">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-red-700 flex items-center justify-center hover:bg-red-600 transition duration-300">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-red-700 flex items-center justify-center hover:bg-red-600 transition duration-300">
+                            <i data-feather="twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-amber-300 transition duration-300">Home</a></li>
+                        <li><a href="#about" class="hover:text-amber-300 transition duration-300">About Us</a></li>
+                        <li><a href="#menu" class="hover:text-amber-300 transition duration-300">Menu</a></li>
+                        <li><a href="#gallery" class="hover:text-amber-300 transition duration-300">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-amber-300 transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Newsletter</h3>
+                    <p class="mb-4">Subscribe to our newsletter for updates and special offers.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 w-full">
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-600 px-4 py-2 rounded-r-lg">
+                            <i data-feather="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-red-700 mt-12 pt-8 text-center text-sm">
+                <p>&copy; 2023 Himalayan Flavors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            feather.replace();
+        });
+    </script>
+</body>
+</html>
